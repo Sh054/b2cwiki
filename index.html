@@ -274,6 +274,8 @@ footer{max-width:1180px;margin:-40px auto 40px;padding:0 20px;color:var(--soft);
 .jump button{border:0;background:#fff;width:44px;height:42px;cursor:pointer;font-size:13px;color:var(--soft)}
 .jump button+button{border-top:1px solid var(--line)}
 .jump button:hover{background:var(--wash);color:var(--ink)}
+.em{font-size:.95em}nav a .em{margin-right:4px}
+@media(max-width:1020px){.em{display:none}}
 .gate .logo{color:var(--yolk)}
 @media(max-width:1020px) and (min-width:861px){.find{flex-basis:220px}nav button,nav a{padding:0 8px}}
 @media(max-width:860px){
@@ -418,14 +420,14 @@ function rsvp(m){
 function planCard(p,eve){
   var m=p.m, t, bd=eve?D.members.filter(function(x){ var b=/(\d\d)-\d\d$/.exec(x['생일']||''); return b&&b[1]===p.ym.slice(5); }).map(function(x){return x['이름'];}):[];
   if(!m){
-    t='<section class="todo"><h2>'+p.name+'</h2><p class="say">'+(eve?p.label+' 날짜를 아직 안 잡았어요':p.label+'을 아직 안 잡았어요')+'</p>';
+    t='<section class="todo"><h2>'+(eve?'&#127769; ':'&#127834; ')+p.name+'</h2><p class="say">'+(eve?p.label+' 날짜를 아직 안 잡았어요':p.label+'을 아직 안 잡았어요')+'</p>';
     if(eve) t+='<p>'+(bd.length?(+p.ym.slice(5))+'월 생일: '+bd.map(mlink).join(', '):(+p.ym.slice(5))+'월에는 생일인 사람이 없어요.')+'</p>';
     t+='<button class="btn go" data-go="기록/'+(eve?'저녁':(add(p.from,2)<D.today||locked(add(p.from,2))?D.today:add(p.from,2)))+'">'+(eve?'날짜 잡기':'점심 잡기')+'</button>';
   } else {
     var q=yet(m), g=gone(m), done=m['날짜']<D.today;
     var say=m.tbd?p.label+' 장소를 아직 안 정했어요':p.label+'은 '+m['식당'], chk=q.length&&!locked(m['날짜'])?(q.length===names().length?'참석 체크를 아직 아무도 안 했어요':'참석 체크가 '+q.length+'명 남았어요'):'';
-    t='<section class="'+(m.tbd?'todo':'')+'"><h2>'+p.name+(done?'':', '+dday(m['날짜']))+'</h2><p class="say">'+h(say)+'</p>'+(chk?'<p class="left">'+chk+'</p>':'')+'<dl><dt>날짜</dt><dd>'+lk('날짜/'+m['날짜'],kd(m['날짜']).replace(/^\d+년 /,''))+'</dd><dt>장소</dt><dd>'+h(title(m))+'</dd>'+
-      (m['생일자']?'<dt>생일</dt><dd>'+h(m['생일자'])+'</dd>':'')+(m['메모']?'<dt>메모</dt><dd>'+linkify(h(m['메모'])).replace(/\n/g,'<br>')+'</dd>':'')+
+    t='<section class="'+(m.tbd?'todo':'')+'"><h2>'+(eve?'&#127769; ':'&#127834; ')+p.name+(done?'':', '+dday(m['날짜']))+'</h2><p class="say">'+h(say)+'</p>'+(chk?'<p class="left">'+chk+'</p>':'')+'<dl><dt>날짜</dt><dd>'+lk('날짜/'+m['날짜'],kd(m['날짜']).replace(/^\d+년 /,''))+'</dd><dt>장소</dt><dd>'+h(title(m))+'</dd>'+
+      (m['생일자']?'<dt>&#127874; 생일</dt><dd>'+h(m['생일자'])+'</dd>':'')+(m['메모']?'<dt>메모</dt><dd>'+linkify(h(m['메모'])).replace(/\n/g,'<br>')+'</dd>':'')+
       '<dt>참석</dt><dd>'+came(m).length+'명'+(came(m).length?' '+h(came(m).map(short).join(', ')):'')+'</dd>'+(g.length?'<dt>불참</dt><dd>'+h(g.map(function(n){ return short(n)+(why(m.at[n])?'('+why(m.at[n])+')':''); }).join(', '))+'</dd>':'')+
       (q.length?'<dt>아직</dt><dd class="left">'+h(q.map(short).join(', '))+'</dd>':'')+'</dl>'+rsvp(m)+
       (locked(m['날짜'])?'':'<p style="margin:12px 0 0">'+lk('고치기/'+m['ID'],m.tbd?'장소 정하기':'모임 내용 고치기')+'</p>');
@@ -436,17 +438,17 @@ function planCard(p,eve){
 function pageHome(){
   var N=D.notice, dp=dinnerPlan(), lp=lunchPlan(), me=ME, shown=[dp.m,lp.m];
   var rest=list(0).filter(function(m){ return m['날짜']>=D.today&&shown.indexOf(m)<0; });
-  var t='<div class="top"><h1>투씨위키:대문</h1><div class="acts"><button class="btn" data-go="공지">공지 편집</button><button class="btn" data-go="최근변경">최근 변경</button></div></div>'+mod(D.log.length?D.log[0]['시각']:'');
+  var t='<div class="top"><h1>투씨위키:대문</h1><div class="acts"><button class="btn" data-go="공지">&#128226; 공지 편집</button><button class="btn" data-go="최근변경">&#9999;&#65039; 최근 변경</button></div></div>'+mod(D.log.length?D.log[0]['시각']:'');
   if(D.version<2) return t+'<p class="note err">구글 쪽 코드가 예전 버전이에요. Apps Script의 Code를 새 파일로 바꾸고 새 버전으로 배포해주세요.</p>';
   t+='<div class="cat">분류: '+lk('멤버','투씨')+', '+lk(D.today.slice(0,4),D.today.slice(0,4)+'년')+'</div>';
-  t+='<div class="box hello"><b>투씨위키에 어서 오세요</b><p>투씨 '+names().length+'명이 같이 쓰는 모임 위키예요. 지금까지 모임 <strong>'+past(list(0)).length+'번</strong>이 기록됐어요.</p></div>';
+  t+='<div class="box hello"><b>투씨위키에 어서 오세요 &#128075;</b><p>투씨 '+names().length+'명이 같이 쓰는 모임 위키예요. 지금까지 모임 <strong>'+past(list(0)).length+'번</strong>이 기록됐어요.</p></div>';
   var sel='<label class="me">나는 <select id="me"><option value="">이름 고르기</option>'+names().map(function(n){return '<option'+(n===me?' selected':'')+'>'+h(n)+'</option>';}).join('')+'</select></label>';
-  t+=box('h1','다음 모임',sel,'<div class="plan">'+planCard(dp,true)+planCard(lp,false)+'</div>'+(rest.length?'<div class="in" style="border-top:1px solid var(--line)"><b>그다음 모임</b><ul>'+rest.map(function(m){ return '<li>'+lk('날짜/'+m['날짜'],md(m['날짜'])+' ('+wd(m['날짜'])+') '+m['종류'])+' '+h(m['식당'])+(yet(m).length?', 참석 체크 '+yet(m).length+'명 남음':'')+'</li>'; }).join('')+'</ul></div>':''));
+  t+=box('h1','&#127869;&#65039; 다음 모임',sel,'<div class="plan">'+planCard(dp,true)+planCard(lp,false)+'</div>'+(rest.length?'<div class="in" style="border-top:1px solid var(--line)"><b>그다음 모임</b><ul>'+rest.map(function(m){ return '<li>'+lk('날짜/'+m['날짜'],md(m['날짜'])+' ('+wd(m['날짜'])+') '+m['종류'])+' '+h(m['식당'])+(yet(m).length?', 참석 체크 '+yet(m).length+'명 남음':'')+'</li>'; }).join('')+'</ul></div>':''));
   var txt=N?N['내용']:GUIDE;
-  t+=box('h2','공지','<button class="a ed" data-go="공지">[편집]</button>','<div class="in">'+(txt?linkify(wikiText(txt)):'<p class="soft">지금은 공지가 없어요.</p>')+(N?'<p class="soft">'+h(N['누가'])+', '+h(String(N['시각']).slice(0,16))+'</p>':'')+'</div>');
+  t+=box('h2','&#128226; 공지','<button class="a ed" data-go="공지">[편집]</button>','<div class="in">'+(txt?linkify(wikiText(txt)):'<p class="soft">지금은 공지가 없어요.</p>')+(N?'<p class="soft">'+h(N['누가'])+', '+h(String(N['시각']).slice(0,16))+'</p>':'')+'</div>');
   function c(r,a,b){ return '<td><button class="a" data-go="'+r+'">'+a+'<small>'+b+'</small></button></td>'; }
   var y0=D.today.slice(0,4);
-  return t+box('h3','바로가기','','<table class="go2"><tr>'+c(y0,y0+'년 한판 정리','참석 순위와 모임 기록')+c('달력','달력','날짜별 모임')+'</tr><tr>'+c('멤버','멤버 문서','별명, 논란 및 사건사고')+c('사용법','사용법','투씨위키 쓰는 법')+'</tr><tr><td colspan="2"><a class="a ext" href="'+SAENGJEONG+'" target="_blank" rel="noopener">투씨생정<small>투씨들의 생활정보 사이트, 새 창으로 열려요</small></a></td></tr></table>');
+  return t+box('h3','&#128279; 바로가기','','<table class="go2"><tr>'+c(y0,'&#128203; '+y0+'년 한판 정리','참석 순위와 모임 기록')+c('달력','&#128197; 달력','날짜별 모임')+'</tr><tr>'+c('멤버','&#128101; 멤버 문서','별명, 논란 및 사건사고')+c('사용법','&#128161; 사용법','투씨위키 쓰는 법')+'</tr><tr><td colspan="2"><a class="a ext" href="'+SAENGJEONG+'" target="_blank" rel="noopener">&#128191; 투씨생정<small>투씨들의 생활정보 사이트, 새 창으로 열려요</small></a></td></tr></table>');
 }
 var GUIDE=[
 '**투씨위키는 이렇게 써요**','',
@@ -496,7 +498,7 @@ function pageYear(){
   for(var i=1;i<=12;i++){ var ym=year+'-'+('0'+i).slice(-2), a=L.filter(function(m){return m['날짜'].slice(0,7)===ym;}), b=E.filter(function(m){return m['날짜'].slice(0,7)===ym;}); if(!a.length&&!b.length) continue;
     mm+='<tr><td>'+lk('달력/'+ym,i+'월')+'</td><td>'+a.length+'번</td><td>'+(a.length?(a.reduce(function(s,m){return s+came(m).length;},0)/a.length).toFixed(1)+'명':'')+'</td><td>'+won(sum(a,'금액')+sum(a,'카페'))+'</td><td>'+b.map(function(m){return lk('날짜/'+m['날짜'],m['식당']);}).join('<br>')+'</td></tr>'; }
   mm+='</tbody></table></div>';
-  var d=doc([{t:'참석 순위',b:rank},{t:'점심 한판',b:key()+g},{t:'저녁 모임',b:ev},{t:'월별 정리',b:mm}]);
+  var d=doc([{t:'\ud83c\udfc6 참석 순위',b:rank},{t:'\ud83c\udf5a 점심 한판',b:key()+g},{t:'\ud83c\udf19 저녁 모임',b:ev},{t:'\ud83d\uddd3\ufe0f 월별 정리',b:mm}]);
   return top+'<div class="cat">분류: '+lk('달력','달력으로 보기')+', '+lk('멤버','사람별로 보기')+'</div>'+info+d.toc+d.body;
 }
 
@@ -527,7 +529,7 @@ function monthBody(ym,ms){
 }
 function meetingBody(m){
   var a={o:[],e:[],x:[],q:[]}; names().forEach(function(n){a[kind(m.at[n])].push(n);});
-  var ds=m['날짜'], rows=[['식당',h(m['식당'])],['메뉴',h(m['메뉴'])],['방식',h(m['방식'])],['주관',h(m['주관'])],['생일',m['생일자']?m['생일자'].split(', ').map(mlink).join(', '):''],['정산',m['금액']!==''?won(m['금액'])+(m['카페']?'<br>카페 '+won(m['카페']):''):(m['카페']?'카페 '+won(m['카페']):'')]].filter(function(r){return r[1];});
+  var ds=m['날짜'], rows=[['식당',h(m['식당'])],['메뉴',h(m['메뉴'])],['방식',h(m['방식'])],['주관',h(m['주관'])],['&#127874; 생일',m['생일자']?m['생일자'].split(', ').map(mlink).join(', '):''],['정산',m['금액']!==''?won(m['금액'])+(m['카페']?'<br>카페 '+won(m['카페']):''):(m['카페']?'카페 '+won(m['카페']):'')]].filter(function(r){return r[1];});
   var t='<table class="info"><caption>'+h(m['식당'])+'<small>'+kd(ds)+' '+h(m['종류'])+(ds>D.today?', 예정':'')+'</small></caption>'+rows.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>';}).join('')+'</table>';
   t+='<h3>참석 '+a.o.length+'명</h3><p>'+(a.o.map(mlink).join(', ')||'없음')+'</p>';
   if(a.e.length) t+='<h3>사유 있는 불참 '+a.e.length+'명</h3><p>'+a.e.map(function(n){return mlink(n)+' '+h(why(m.at[n]));}).join(', ')+'</p>';
@@ -590,7 +592,7 @@ function pageMember(n,from){
 }
 function bday(b){ var m=/^(?:(\d{4})-)?(\d\d)-(\d\d)$/.exec(b||''); return m?(m[1]?m[1]+'년 ':'')+(+m[2])+'월 '+(+m[3])+'일':b; }
 function pageLog(){
-  return '<h1>최근 변경</h1><p></p>'+(D.log.length?'<div class="tw"><table class="t"><thead><tr><th>시각</th><th class="l">문서</th><th>무엇</th><th>누가</th></tr></thead><tbody>'+D.log.map(function(l){return '<tr><td>'+h(l['시각'])+'</td><td class="l">'+logLink(l)+'</td><td>'+h(l['무엇'])+'</td><td>'+h(l['누가'])+'</td></tr>';}).join('')+'</tbody></table></div>':'<p>아직 바뀐 문서가 없어요.</p>');
+  return '<h1>&#9999;&#65039; 최근 변경</h1><p></p>'+(D.log.length?'<div class="tw"><table class="t"><thead><tr><th>시각</th><th class="l">문서</th><th>무엇</th><th>누가</th></tr></thead><tbody>'+D.log.map(function(l){return '<tr><td>'+h(l['시각'])+'</td><td class="l">'+logLink(l)+'</td><td>'+h(l['무엇'])+'</td><td>'+h(l['누가'])+'</td></tr>';}).join('')+'</tbody></table></div>':'<p>아직 바뀐 문서가 없어요.</p>');
 }
 function logLink(l){ if(l['문서']==='공지') return lk('대문','공지'); var d=/^\d{4}-\d\d-\d\d/.exec(l['문서']); return member(l['문서'])?mlink(l['문서']):d&&l['무엇']!=='지움'?lk('날짜/'+d[0],l['문서']):h(l['문서']); }
 function pageMissing(){ return '<h1>없는 문서예요</h1><p>주소가 바뀌었거나 지워진 문서예요.</p>'+lk('대문','대문으로 가기'); }
@@ -743,10 +745,10 @@ function render(focus){
   else if(p==='고치기'){ var m=D.meetings.filter(function(x){return x['ID']===a[1];})[0]; b=m&&!locked(m['날짜'])?pageForm(m):pageMissing(); }
   else if(p==='최근변경') b=pageLog();
   else b=pageMissing();
-  var nav=[['대문','대문',!p||p==='대문'||p==='공지'],[String(year),'한판',/^\d{4}$/.test(p)],['달력','달력',p==='달력'||p==='날짜'],['멤버','멤버',/^멤버/.test(p)],['기록','기록하기',p==='기록'||p==='고치기']];
+  var nav=[['대문','<span class="em">&#127968; </span>대문',!p||p==='대문'||p==='공지'],[String(year),'<span class="em">&#128203; </span>한판',/^\d{4}$/.test(p)],['달력','<span class="em">&#128197; </span>달력',p==='달력'||p==='날짜'],['멤버','<span class="em">&#128101; </span>멤버',/^멤버/.test(p)],['기록','<span class="em">&#128221; </span>기록하기',p==='기록'||p==='고치기']];
   var next=nextBirthday();
-  app.innerHTML=(window.MOCK?'<div class="demo">미리보기예요. 여기서 저장한 내용은 새로고침하면 사라져요.</div>':'')+'<header><div class="hd"><button class="a logo" data-go="대문">투씨위키</button><nav aria-label="메뉴">'+nav.map(function(n){return '<button data-go="'+n[0]+'"'+(n[2]?' aria-current="page"':'')+'>'+n[1]+'</button>';}).join('')+'<a href="'+SAENGJEONG+'" target="_blank" rel="noopener">투씨생정</a></nav><div class="find"><input id="q" type="search" placeholder="이름, 별명, 식당 검색" aria-label="문서 검색" autocomplete="off"><button class="rnd" data-rnd title="아무 문서나 열기">랜덤</button><div class="hits" id="hits" hidden></div></div></div></header>'+
-    '<div class="wrap"><main id="main" tabindex="-1">'+b+'</main><aside class="side"><section><h2>최근 변경</h2>'+(D.log.length?'<ul>'+D.log.slice(0,5).map(function(l){return '<li>'+logLink(l)+'<br><small>'+h(short(String(l['누가'])))+' '+h(String(l['시각']).slice(0,10)===D.today?String(l['시각']).slice(11):String(l['시각']).slice(5,10))+'</small></li>';}).join('')+'</ul>'+lk('최근변경','더 보기'):'<p class="soft">아직 없어요.</p>')+'</section>'+(next?'<section><h2>다가오는 생일</h2><ul>'+next.map(function(x){return '<li>'+mlink(x.n)+'<br><small>'+x.t+'</small></li>';}).join('')+'</ul></section>':'')+'<section><button class="a" data-out>이 기기에서 나가기</button></section></aside></div><footer>투씨위키는 투씨 '+names().length+'명이 함께 쓰는 위키예요. 비밀번호를 아는 사람만 볼 수 있어요.</footer><div class="jump"><button data-to="top" aria-label="맨 위로">위</button>'+(b.indexOf('class="toc"')>=0?'<button data-to="toc">목차</button>':'')+'<button data-to="end" aria-label="맨 아래로">아래</button></div>';
+  app.innerHTML=(window.MOCK?'<div class="demo">미리보기예요. 여기서 저장한 내용은 새로고침하면 사라져요.</div>':'')+'<header><div class="hd"><button class="a logo" data-go="대문">투씨위키</button><nav aria-label="메뉴">'+nav.map(function(n){return '<button data-go="'+n[0]+'"'+(n[2]?' aria-current="page"':'')+'>'+n[1]+'</button>';}).join('')+'<a href="'+SAENGJEONG+'" target="_blank" rel="noopener"><span class="em">&#128191; </span>투씨생정</a></nav><div class="find"><input id="q" type="search" placeholder="이름, 별명, 식당 검색" aria-label="문서 검색" autocomplete="off"><button class="rnd" data-rnd title="아무 문서나 열기"><span class="em">&#127922; </span>랜덤</button><div class="hits" id="hits" hidden></div></div></div></header>'+
+    '<div class="wrap"><main id="main" tabindex="-1">'+b+'</main><aside class="side"><section><h2>&#9999;&#65039; 최근 변경</h2>'+(D.log.length?'<ul>'+D.log.slice(0,5).map(function(l){return '<li>'+logLink(l)+'<br><small>'+h(short(String(l['누가'])))+' '+h(String(l['시각']).slice(0,10)===D.today?String(l['시각']).slice(11):String(l['시각']).slice(5,10))+'</small></li>';}).join('')+'</ul>'+lk('최근변경','더 보기'):'<p class="soft">아직 없어요.</p>')+'</section>'+(next?'<section><h2>&#127874; 다가오는 생일</h2><ul>'+next.map(function(x){return '<li>'+mlink(x.n)+'<br><small>'+x.t+'</small></li>';}).join('')+'</ul></section>':'')+'<section><button class="a" data-out>이 기기에서 나가기</button></section></aside></div><footer>투씨위키는 투씨 '+names().length+'명이 함께 쓰는 위키예요. 비밀번호를 아는 사람만 볼 수 있어요.</footer><div class="jump"><button data-to="top" aria-label="맨 위로">위</button>'+(b.indexOf('class="toc"')>=0?'<button data-to="toc">목차</button>':'')+'<button data-to="end" aria-label="맨 아래로">아래</button></div>';
   document.title=(document.querySelector('main h1')||{textContent:''}).textContent+' | 투씨위키';
   syncForm(); drawShots(); loadPics(app); dirty=false;
   if(focus){ document.getElementById('main').focus({preventScroll:true}); window.scrollTo(0,0); }
